@@ -1,0 +1,46 @@
+<div class="game-container">
+  <div class="game-header">
+    <h1>Game <%= @game.game_id %></h1>
+    <div class="game-status">
+      Status: <%= @game.status %>
+    </div>
+  </div>
+
+  <div class="game-info">
+    <div class="player white-player">
+      <span class="player-name"><%= @game.white_user.username %></span>
+      <span class="player-elo">(<%= @game.white_user.elo %>)</span>
+    </div>
+    <div class="vs">vs</div>
+    <div class="player black-player">
+      <span class="player-name"><%= @game.black_user.username %></span>
+      <span class="player-elo">(<%= @game.black_user.elo %>)</span>
+    </div>
+  </div>
+
+  <div class="chessboard-container">
+    <div id="chessboard" class="chessboard">
+      <!-- Board will be rendered by JavaScript -->
+    </div>
+  </div>
+
+  <div class="game-controls">
+    <button id="join-game-btn">Join Game</button>
+    <button id="spectate-btn">Spectate</button>
+  </div>
+
+  <div class="move-history">
+    <h3>Move History</h3>
+    <div id="moves-list">
+      <%= for move <- @game.moves do %>
+        <span class="move"><%= move.notation %></span>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Initialize game board and WebSocket connection
+  const gameId = "<%= @game.game_id %>";
+  // Game JavaScript will be loaded from telegram_app.js or game.js
+</script>
